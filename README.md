@@ -48,8 +48,8 @@ src/
 ├── components/
 │   ├── Navbar.tsx          # navigation commune + menu mobile
 │   ├── Footer.tsx
-│   ├── AccordionCard.tsx   # carte dépliable générique (a11y partagée)
-│   ├── YearAccordion.tsx   # carte année dépliable (1A / 2A / 3A)
+│   ├── LibraryShelf.tsx    # rayon de bibliothèque (année) + livres = matières
+│   ├── AccordionCard.tsx   # carte dépliable générique (page Conseils)
 │   └── EmptyState.tsx      # état vide réutilisable
 ├── data/
 │   ├── courses.ts          # données Année → Matières → Ressources
@@ -57,8 +57,8 @@ src/
 ├── lib/
 │   └── accents.ts          # classes Tailwind par accent (cyan / coral / rose)
 ├── pages/
-│   ├── Home.tsx            # landing page + FAQ (dons, amélioration)
-│   ├── Courses.tsx         # page « Ressources pédagogiques »
+│   ├── Home.tsx            # landing page (carnet + 3 étapes) + FAQ
+│   ├── Courses.tsx         # bibliothèque dynamique (recherche, filtre année)
 │   └── Tips.tsx            # page « Conseils par année »
 ├── App.tsx
 ├── main.tsx
@@ -83,6 +83,8 @@ Toutes les données sont dans `src/data/courses.ts`. Chaque année possède un t
 L'interface (accordéon, compteurs, liste des ressources) se met à jour automatiquement.
 
 Les conseils par année se gèrent de la même façon dans `src/data/tips.ts` (tableau `tips`).
+
+Sur la page Cours, dès qu'une année contient des matières, elles apparaissent comme des livres sur le rayon : un clic ouvre la fiche (description + ressources), et la recherche / le filtre par année fonctionnent automatiquement.
 
 ## Déploiement (GitHub + Vercel)
 
