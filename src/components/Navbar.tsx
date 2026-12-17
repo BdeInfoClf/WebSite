@@ -6,6 +6,7 @@ import logo from '../assets/logo.png'
 const links = [
   { to: '/', label: 'Accueil' },
   { to: '/cours', label: 'Cours' },
+  { to: '/conseils', label: 'Conseils' },
 ]
 
 export default function Navbar() {

@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Courses from './pages/Courses'
+import Tips from './pages/Tips'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -30,6 +31,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cours" element={<Courses />} />
+          <Route path="/conseils" element={<Tips />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

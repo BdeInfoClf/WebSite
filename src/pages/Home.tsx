@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, FolderOpen, Layers } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, FolderOpen, HeartHandshake, Layers } from 'lucide-react'
 import logo from '../assets/logo.png'
 import { years } from '../data/courses'
 
@@ -21,6 +21,24 @@ const features = [
     title: 'Des ressources à portée de main',
     description:
       'Cours, documents et supports pédagogiques réunis au même endroit, prêts à être ajoutés au fil du semestre.',
+  },
+]
+
+const faqItems = [
+  {
+    question: 'Comment faire un don ?',
+    answer:
+      'Pour faire un don, contacte le BDE pour savoir où transmettre tes fiches.',
+  },
+  {
+    question: 'Quelles ressources peuvent être données ?',
+    answer:
+      'Les ressources données doivent provenir de notes prises en cours. Elles ne doivent pas être générées par IA à partir de supports de cours qui ne le permettent pas.',
+  },
+  {
+    question: 'Puis-je améliorer des cours existants ou signaler des erreurs ?',
+    answer:
+      'Oui. Si tu souhaites améliorer une fiche existante, télécharge-la, apporte tes modifications et transmets-la au BDE.',
   },
 ]
 
@@ -132,6 +150,57 @@ export default function Home() {
                 <h3 className="mt-4 font-display text-lg font-semibold text-mist-50">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-mist-400">{description}</p>
               </article>
+            ))}
+          </div>
+
+          <div className="panel mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:gap-6">
+            <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-coral/20 bg-coral/[0.08] text-coral">
+              <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-semibold text-mist-50">
+                Un partage entre étudiants
+              </h3>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-mist-400">
+                Les ressources proviennent de dons des étudiants des années passées. Le but est
+                d&apos;aider les nouveaux étudiants dans leurs études. Les dons doivent provenir de
+                notes prises en cours et ne pas être générés par IA à partir de supports de cours
+                qui ne le permettent pas. Le site est entretenu par les membres de l&apos;association
+                étudiante.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/[0.06] py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-mist-50 sm:text-3xl">
+              Questions fréquentes
+            </h2>
+            <p className="mt-4 text-mist-300">
+              Deux questions reviennent souvent : comment contribuer et comment améliorer une fiche.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4">
+            {faqItems.map(({ question, answer }) => (
+              <details
+                key={question}
+                className="group panel px-5 py-4 transition-colors duration-200 hover:border-white/15 sm:px-6"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-mist-50 sm:text-base [&::-webkit-details-marker]:hidden">
+                  <span>{question}</span>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-mist-400 transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 border-t border-white/[0.06] pt-3 text-sm leading-relaxed text-mist-300">
+                  {answer}
+                </p>
+              </details>
             ))}
           </div>
         </div>

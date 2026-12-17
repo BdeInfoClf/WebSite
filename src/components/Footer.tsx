@@ -19,6 +19,9 @@ export default function Footer() {
           <Link to="/cours" className="text-mist-400 transition-colors hover:text-mist-50">
             Cours
           </Link>
+          <Link to="/conseils" className="text-mist-400 transition-colors hover:text-mist-50">
+            Conseils
+          </Link>
           <a
             href="#contenu"
             aria-label="Remonter en haut de page"

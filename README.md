@@ -2,6 +2,8 @@
 
 Site web moderne (thème sombre, accents cyan/corail/rose inspirés du logo) pour consulter les ressources pédagogiques par **année → matière**.
 
+Les ressources proviennent de dons des étudiants des années passées, afin d'aider les nouveaux étudiants dans leurs études. Les dons doivent provenir de notes prises en cours et ne doivent pas être générés par IA à partir de supports de cours qui ne le permettent pas. Le site est entretenu par les membres de l'association étudiante.
+
 ## Stack
 
 - [React 19](https://react.dev/) + TypeScript
@@ -46,13 +48,18 @@ src/
 ├── components/
 │   ├── Navbar.tsx          # navigation commune + menu mobile
 │   ├── Footer.tsx
+│   ├── AccordionCard.tsx   # carte dépliable générique (a11y partagée)
 │   ├── YearAccordion.tsx   # carte année dépliable (1A / 2A / 3A)
 │   └── EmptyState.tsx      # état vide réutilisable
 ├── data/
-│   └── courses.ts          # données Année → Matières → Ressources
+│   ├── courses.ts          # données Année → Matières → Ressources
+│   └── tips.ts             # conseils par année (vides pour l'instant)
+├── lib/
+│   └── accents.ts          # classes Tailwind par accent (cyan / coral / rose)
 ├── pages/
-│   ├── Home.tsx            # landing page
-│   └── Courses.tsx         # page « Ressources pédagogiques »
+│   ├── Home.tsx            # landing page + FAQ (dons, amélioration)
+│   ├── Courses.tsx         # page « Ressources pédagogiques »
+│   └── Tips.tsx            # page « Conseils par année »
 ├── App.tsx
 ├── main.tsx
 └── index.css               # thème Tailwind (couleurs, polices, animations)
@@ -74,6 +81,8 @@ Toutes les données sont dans `src/data/courses.ts`. Chaque année possède un t
 ```
 
 L'interface (accordéon, compteurs, liste des ressources) se met à jour automatiquement.
+
+Les conseils par année se gèrent de la même façon dans `src/data/tips.ts` (tableau `tips`).
 
 ## Déploiement (GitHub + Vercel)
 

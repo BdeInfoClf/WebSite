@@ -23,7 +23,10 @@ export default function Courses() {
           </h1>
           <p className="mt-4 max-w-2xl leading-relaxed text-mist-300">
             Sélectionne une année pour consulter ses matières et les ressources associées.
-            L&apos;organisation suit la hiérarchie année, puis matière.
+            L&apos;organisation suit la hiérarchie année, puis matière. Les ressources proviennent
+            de dons des étudiants des années passées, pour aider les nouveaux étudiants dans leurs
+            études. Les dons sont issus de notes prises en cours et ne doivent pas être générés par
+            IA à partir de supports de cours qui ne le permettent pas.
           </p>
         </div>
       </section>
