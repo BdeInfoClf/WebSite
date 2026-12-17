@@ -1,14 +1,35 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Library, Search, X } from 'lucide-react'
-import { years, type YearId } from '../data/courses'
+import { years, type Resource, type YearId } from '../data/courses'
 import LibraryShelf from '../components/LibraryShelf'
 
+// pdf.js (~500 kB) n'est chargé que lorsqu'un PDF est ouvert.
+const PdfReader = lazy(() => import('../components/PdfReader'))
+
 type YearFilter = 'all' | YearId
+
+/** Un sujet est retenu si son nom, sa description, une ressource ou un titre de ressource correspond. */
+function matchesQuery(
+  name: string,
+  description: string | undefined,
+  resources: Resource[],
+  needle: string,
+): boolean {
+  if (!needle) return true
+  if (name.toLowerCase().includes(needle)) return true
+  if ((description ?? '').toLowerCase().includes(needle)) return true
+  return resources.some(
+    (resource) =>
+      resource.title.toLowerCase().includes(needle) ||
+      (resource.description ?? '').toLowerCase().includes(needle),
+  )
+}
 
 export default function Courses() {
   const [filter, setFilter] = useState<YearFilter>('all')
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [openPdf, setOpenPdf] = useState<Resource | null>(null)
 
   const needle = query.trim().toLowerCase()
 
@@ -18,11 +39,8 @@ export default function Courses() {
         .filter((year) => filter === 'all' || year.id === filter)
         .map((year) => ({
           year,
-          subjects: year.subjects.filter(
-            (subject) =>
-              !needle ||
-              subject.name.toLowerCase().includes(needle) ||
-              (subject.description ?? '').toLowerCase().includes(needle),
+          subjects: year.subjects.filter((subject) =>
+            matchesQuery(subject.name, subject.description, subject.resources, needle),
           ),
         }))
         .filter((shelf) => !needle || shelf.subjects.length > 0),
@@ -57,7 +75,7 @@ export default function Courses() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <label htmlFor="recherche-matieres" className="sr-only">
-              Rechercher une matière
+              Rechercher une matière ou une fiche
             </label>
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mist-500"
@@ -71,7 +89,7 @@ export default function Courses() {
                 setQuery(event.target.value)
                 setSelectedId(null)
               }}
-              placeholder="Rechercher une matière…"
+              placeholder="Rechercher une matière ou une fiche…"
               className="w-full rounded-xl border border-white/10 bg-ink-900/70 py-2.5 pl-10 pr-10 text-sm text-mist-50 placeholder:text-mist-500 transition-colors hover:border-white/20 focus:border-cyan-accent/50 [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query && (
@@ -115,7 +133,7 @@ export default function Courses() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-10">
+        <div className="mt-10 grid min-w-0 grid-cols-1 gap-10">
           {shelves.length === 0 ? (
             <div className="panel flex flex-col items-center px-6 py-12 text-center">
               <Search className="h-5 w-5 text-mist-500" aria-hidden="true" />
@@ -134,6 +152,7 @@ export default function Courses() {
                 subjects={subjects}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
+                onOpenResource={setOpenPdf}
               />
             ))
           )}
@@ -143,6 +162,12 @@ export default function Courses() {
           Les matières seront ajoutées au fil des dons. Pour proposer une fiche, contacte le BDE.
         </p>
       </section>
+
+      {openPdf && (
+        <Suspense fallback={null}>
+          <PdfReader resource={openPdf} onClose={() => setOpenPdf(null)} />
+        </Suspense>
+      )}
     </div>
   )
 }

@@ -29,8 +29,7 @@ export interface Year {
 
 /**
  * Hiérarchie Année → Matières → Ressources.
- * Les matières sont volontairement vides : ajouter un objet Subject
- * dans `subjects` suffit pour alimenter l'interface.
+ * Ajouter un objet Subject dans `subjects` suffit pour alimenter l'interface.
  */
 export const years: Year[] = [
   {
@@ -45,7 +44,50 @@ export const years: Year[] = [
     label: 'Deuxième année',
     tagline: 'Approfondissement et spécialisation progressive.',
     accent: 'coral',
-    subjects: [],
+    subjects: [
+      {
+        id: 'web-api-aspnet-core',
+        name: 'Web API ASP.NET Core',
+        description: 'Fiche de révision sur les Web API ASP.NET Core.',
+        resources: [
+          {
+            id: 'web-api-aspnet-core-fiche',
+            title: 'Fiche de révision — Web API ASP.NET Core',
+            kind: 'pdf',
+            url: '/fiches/2A/web-api-aspnet-core.pdf',
+            description: 'Cours, contrôleurs, routes et bonnes pratiques.',
+          },
+        ],
+      },
+      {
+        id: 'solid',
+        name: 'SOLID',
+        description: 'Fiche de révision sur les principes SOLID.',
+        resources: [
+          {
+            id: 'solid-fiche',
+            title: 'Fiche SOLID',
+            kind: 'pdf',
+            url: '/fiches/2A/solid.pdf',
+            description: 'Les cinq principes de conception orientée objet.',
+          },
+        ],
+      },
+      {
+        id: 'entity-framework-core',
+        name: 'Entity Framework Core',
+        description: 'Fiche de révision Entity Framework Core (C#).',
+        resources: [
+          {
+            id: 'entity-framework-core-fiche',
+            title: 'Révisions Entity Framework Core (C#)',
+            kind: 'pdf',
+            url: '/fiches/2A/entity-framework-core.pdf',
+            description: 'DbContext, migrations, LINQ et relations.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: '3A',

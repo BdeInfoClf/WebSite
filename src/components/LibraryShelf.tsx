@@ -1,6 +1,6 @@
 import { BookOpen, File, FileText, Link2, Video, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import type { ResourceKind, Subject, Year } from '../data/courses'
+import type { Resource, ResourceKind, Subject, Year } from '../data/courses'
 import { accentStyles } from '../lib/accents'
 
 const kindIcons: Record<ResourceKind, LucideIcon> = {
@@ -21,18 +21,26 @@ interface LibraryShelfProps {
   subjects: Subject[]
   selectedId: string | null
   onSelect: (id: string | null) => void
+  /** Ouvre un PDF dans le lecteur intégré (les autres types s'ouvrent dans un nouvel onglet). */
+  onOpenResource: (resource: Resource) => void
 }
 
 /**
  * Un rayon de la bibliothèque : une année et ses matières présentées comme
  * des livres. Un clic sur un livre ouvre la fiche (description + ressources).
  */
-export default function LibraryShelf({ year, subjects, selectedId, onSelect }: LibraryShelfProps) {
+export default function LibraryShelf({
+  year,
+  subjects,
+  selectedId,
+  onSelect,
+  onOpenResource,
+}: LibraryShelfProps) {
   const styles = accentStyles[year.accent]
   const selected = subjects.find((subject) => subject.id === selectedId) ?? null
 
   return (
-    <section aria-labelledby={`rayon-${year.id}`} className="animate-fade-up">
+    <section aria-labelledby={`rayon-${year.id}`} className="min-w-0 animate-fade-up">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2
@@ -129,7 +137,7 @@ export default function LibraryShelf({ year, subjects, selectedId, onSelect }: L
       </div>
 
       {selected && (
-        <div className="mt-4 animate-fade-up rounded-2xl border border-white/[0.07] bg-ink-900/70 p-5 sm:p-6">
+        <div className="mt-4 min-w-0 animate-fade-up rounded-2xl border border-white/[0.07] bg-ink-900/70 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p
@@ -164,32 +172,45 @@ export default function LibraryShelf({ year, subjects, selectedId, onSelect }: L
               Aucune ressource pour cette matière pour le moment.
             </p>
           ) : (
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-4 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
               {selected.resources.map((resource) => {
                 const Icon = kindIcons[resource.kind]
-                return (
-                  <li key={resource.id}>
-                    <a
-                      href={resource.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-ink-950/40 px-4 py-3 transition-colors hover:border-cyan-accent/30 hover:bg-ink-850/70"
-                    >
-                      <Icon className="h-4 w-4 shrink-0 text-cyan-accent" aria-hidden="true" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-mist-50">
-                          {resource.title}
+                const inner = (
+                  <>
+                    <Icon className="h-4 w-4 shrink-0 text-cyan-accent" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 text-left">
+                      <span className="block truncate text-sm font-medium text-mist-50">
+                        {resource.title}
+                      </span>
+                      {resource.description && (
+                        <span className="block truncate text-xs text-mist-400">
+                          {resource.description}
                         </span>
-                        {resource.description && (
-                          <span className="block truncate text-xs text-mist-400">
-                            {resource.description}
-                          </span>
-                        )}
-                      </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-mist-500">
-                        {resource.kind}
-                      </span>
-                    </a>
+                      )}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-mist-500">
+                      {resource.kind === 'pdf' ? 'Lire' : resource.kind}
+                    </span>
+                  </>
+                )
+                const boxClass =
+                  'flex w-full items-center gap-3 rounded-xl border border-white/[0.07] bg-ink-950/40 px-4 py-3 transition-colors hover:border-cyan-accent/30 hover:bg-ink-850/70'
+
+                return (
+                  <li key={resource.id} className="min-w-0">
+                    {resource.kind === 'pdf' ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenResource(resource)}
+                        className={boxClass}
+                      >
+                        {inner}
+                      </button>
+                    ) : (
+                      <a href={resource.url} target="_blank" rel="noreferrer" className={boxClass}>
+                        {inner}
+                      </a>
+                    )}
                   </li>
                 )
               })}

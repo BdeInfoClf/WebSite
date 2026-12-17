@@ -105,8 +105,10 @@
   }
 }
 
+/* `backwards` (et non `both`) : une fois l'animation terminée, aucun transform
+   ne subsiste — un ancêtre transformé casserait `position: fixed` (modale PdfReader). */
 .page-enter {
-  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

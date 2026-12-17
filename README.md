@@ -49,6 +49,7 @@ src/
 │   ├── Navbar.tsx          # navigation commune + menu mobile
 │   ├── Footer.tsx
 │   ├── LibraryShelf.tsx    # rayon de bibliothèque (année) + livres = matières
+│   ├── PdfReader.tsx       # lecteur PDF intégré (pdf.js, chargé à la demande)
 │   ├── AccordionCard.tsx   # carte dépliable générique (page Conseils)
 │   └── EmptyState.tsx      # état vide réutilisable
 ├── data/
@@ -63,7 +64,17 @@ src/
 ├── App.tsx
 ├── main.tsx
 └── index.css               # thème Tailwind (couleurs, polices, animations)
+public/
+├── favicon.png
+└── fiches/
+    └── 2A/                 # PDF des fiches 2A (web-api-aspnet-core, solid, entity-framework-core)
 ```
+
+## Lecteur PDF intégré
+
+Les ressources de type `pdf` s'ouvrent dans une modale (`src/components/PdfReader.tsx`) sans quitter la page : navigation page précédente/suivante (boutons et flèches clavier), zoom, téléchargement, fermeture par `Échap` ou clic extérieur. Le lecteur s'appuie sur `pdfjs-dist` (worker copié automatiquement par Vite) et n'est chargé qu'à la première ouverture d'un PDF (`React.lazy`).
+
+La recherche de la page Cours porte sur le nom et la description des matières ainsi que sur les titres et descriptions des ressources.
 
 ## Ajouter des matières et des ressources
 
